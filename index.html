@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ApexPlanet | Task 4 - Full Project Implementation</title>
+
+    <!-- Google Fonts & FontAwesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="navbar">
+        <div class="nav-brand">
+            <i class="fa-solid fa-shapes brand-icon"></i>
+            <span>ApexPlanet <strong>Task-04</strong></span>
+        </div>
+        <div class="nav-pills">
+            <button class="pill-btn active" data-target="products-tab"><i class="fa-solid fa-store"></i> Products</button>
+            <button class="pill-btn" data-target="notes-tab"><i class="fa-solid fa-box-archive"></i> Persistent Notes</button>
+        </div>
+    </header>
+
+    <main class="main-container">
+
+        <!-- TAB 1: Product Listing with Filtering & Sorting -->
+        <section id="products-tab" class="tab-content active">
+            <div class="section-header">
+                <div>
+                    <h2>Interactive Product Listing</h2>
+                    <p>Filter products by category and sort dynamically by price/rating.</p>
+                </div>
+            </div>
+
+            <!-- Controls Toolbar -->
+            <div class="toolbar">
+                <div class="filter-group">
+                    <label><i class="fa-solid fa-filter"></i> Category:</label>
+                    <select id="categoryFilter" class="custom-select">
+                        <option value="all">All Categories</option>
+                        <option value="electronics">Electronics</option>
+                        <option value="fashion">Fashion</option>
+                        <option value="accessories">Accessories</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label><i class="fa-solid fa-arrow-down-short-wide"></i> Sort By:</label>
+                    <select id="sortOption" class="custom-select">
+                        <option value="default">Featured</option>
+                        <option value="lowToHigh">Price: Low to High</option>
+                        <option value="highToLow">Price: High to Low</option>
+                        <option value="rating">Top Rated</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Products Grid -->
+            <div id="productGrid" class="product-grid">
+                <!-- JS dynamically injects product cards here -->
+            </div>
+        </section>
+
+        <!-- TAB 2: Persistent Note-Taking App (localStorage) -->
+        <section id="notes-tab" class="tab-content">
+            <div class="section-header">
+                <div>
+                    <h2>Smart Notes App</h2>
+                    <p>Notes are automatically saved to your browser's <code>localStorage</code>.</p>
+                </div>
+            </div>
+
+            <div class="note-input-card">
+                <input type="text" id="noteTitle" placeholder="Note Title..." class="input-field">
+                <textarea id="noteContent" placeholder="Write your note details here..." rows="3" class="input-field"></textarea>
+                <button id="addNoteBtn" class="btn btn-primary"><i class="fa-solid fa-plus"></i> Save Note</button>
+            </div>
+
+            <div id="notesContainer" class="notes-grid">
+                <!-- JS renders saved notes here -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+        <i class="fa-solid fa-circle-check"></i>
+        <span id="toastMsg">Action completed!</span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
